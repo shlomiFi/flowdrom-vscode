@@ -22,7 +22,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/intel-sandbox/flowdrom-vscode"
+    "url": "https://github.com/shlomiFi/flowdrom-vscode"
   },
   "activationEvents": [
     "onLanguage:markdown",

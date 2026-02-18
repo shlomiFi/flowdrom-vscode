@@ -102,7 +102,7 @@ npx playwright install chromium
 Clone this repo, build, and install — all in one go:
 
 ```bash
-git clone https://github.com/intel-sandbox/flowdrom-vscode.git
+git clone https://github.com/shlomiFi/flowdrom-vscode.git
 cd flowdrom-vscode
 npm install
 npm run package
