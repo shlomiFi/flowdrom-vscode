@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="16" fill="#2a5eb2"/>
+  <text x="64" y="48" text-anchor="middle" font-size="16" font-weight="bold" fill="white" font-family="sans-serif">FLOW</text>
+  <text x="64" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="white" font-family="sans-serif">DROM</text>
+  <line x1="30" y1="85" x2="98" y2="85" stroke="white" stroke-width="2"/>
+  <line x1="30" y1="85" x2="50" y2="105" stroke="#ff6b6b" stroke-width="2"/>
+  <line x1="50" y1="105" x2="78" y2="90" stroke="#51cf66" stroke-width="2"/>
+  <line x1="78" y1="90" x2="98" y2="110" stroke="#339af0" stroke-width="2"/>
+  <polygon points="96,108 100,112 94,112" fill="#339af0"/>
+</svg>

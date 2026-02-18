@@ -1,0 +1,10 @@
+src/
+node_modules/
+*.vsix
+.vscode-test/
+tsconfig.json
+scripts/
+**/*.ts
+**/*.map
+web/.update-meta.json
+web/*.bak

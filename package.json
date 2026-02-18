@@ -1,0 +1,96 @@
+{
+  "name": "flowdrom",
+  "displayName": "Flowdrom - Transaction Diagram Generator",
+  "description": "Generate SVG transaction timing diagrams from flowdrom JSON definitions embedded in markdown comments",
+  "version": "1.0.0",
+  "publisher": "inventiview",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "flowdrom",
+    "diagram",
+    "timing",
+    "transaction",
+    "sequence",
+    "svg",
+    "markdown"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inventiview/flowdrom-vscode"
+  },
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:mermaid"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "flowdrom.renderAll",
+        "title": "Flowdrom: Render All Diagrams in File"
+      },
+      {
+        "command": "flowdrom.renderCurrent",
+        "title": "Flowdrom: Render Diagram at Cursor"
+      }
+    ],
+    "configuration": {
+      "title": "Flowdrom",
+      "properties": {
+        "flowdrom.assetsDirectory": {
+          "type": "string",
+          "default": "assets",
+          "description": "Relative path from the document to the directory where generated SVG files will be saved."
+        },
+        "flowdrom.autoRenderOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically render all flowdrom diagrams when saving a markdown file."
+        },
+        "flowdrom.insertImageLink": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically insert or update an image link below the flowdrom comment block."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "flowdrom.renderCurrent",
+          "when": "editorLangId == markdown || editorLangId == mermaid",
+          "group": "flowdrom"
+        },
+        {
+          "command": "flowdrom.renderAll",
+          "when": "editorLangId == markdown || editorLangId == mermaid",
+          "group": "flowdrom"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run esbuild-base -- --minify",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --external:playwright --external:playwright-chromium --external:playwright-core --format=cjs --platform=node",
+    "compile": "npm run esbuild-base -- --sourcemap",
+    "watch": "npm run esbuild-base -- --sourcemap --watch",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository",
+    "update-flowdrom": "node scripts/update-flowdrom.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.27.3",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "playwright": "^1.58.2"
+  }
+}
