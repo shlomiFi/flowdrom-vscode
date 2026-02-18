@@ -81,19 +81,60 @@ For the full flowdrom JSON schema and user guide, see:
 
 ## Installation
 
-### From .vsix file
+### Prerequisites
+
+- **Node.js** (v16 or later) — [download](https://nodejs.org/)
+- **npm** (comes with Node.js)
+- **Playwright** — used for pixel-perfect SVG rendering via headless Chromium
+
+Install Playwright globally (one-time setup):
 
 ```bash
-code --install-extension flowdrom-1.0.0.vsix
+npm install -g playwright
+npx playwright install chromium
 ```
 
-### Build from source
+> The first command installs the Playwright npm package (~3 MB).
+> The second downloads the Chromium browser binary (~150 MB). Both are required.
+
+### Install the extension
+
+Clone this repo, build, and install — all in one go:
 
 ```bash
+git clone https://github.com/shlomiFi/flowdrom-vscode.git
+cd flowdrom-vscode
 npm install
-npm run compile
 npm run package
+code --install-extension flowdrom-1.0.0.vsix --force
 ```
+
+Then reload VS Code: `Ctrl+Shift+P` → **Developer: Reload Window**
+
+### Updating
+
+Pull the latest changes and rebuild:
+
+```bash
+cd flowdrom-vscode
+git pull
+npm install
+npm run package
+code --install-extension flowdrom-1.0.0.vsix --force
+```
+
+### Troubleshooting
+
+| Problem | Solution |
+| ------- | -------- |
+| "Playwright is required but not found" | Run `npm install -g playwright` then `npx playwright install chromium` |
+| Extension installs but nothing happens on save | Check the file is `.md` or `.mmd`. Check Output panel (`Ctrl+Shift+U` → select "Flowdrom") for errors |
+| SVG looks different from the web app | Reload VS Code (`Ctrl+Shift+P` → "Developer: Reload Window") |
+
+## Security
+
+This extension works **entirely offline**. Your document content never leaves your machine.
+Rendering happens in a local headless Chromium instance using in-memory HTML — no URLs are accessed, no data is transmitted, and no telemetry is collected.
 
 ## License
 
