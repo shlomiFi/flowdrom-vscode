@@ -81,31 +81,20 @@ For the full flowdrom JSON schema and user guide, see:
 
 ## Installation
 
-### Prerequisites
+### Quick Install (Windows PowerShell)
 
-- **Node.js** (v16 or later) — [download](https://nodejs.org/)
-- **npm** (comes with Node.js)
-- **Playwright** — used for pixel-perfect SVG rendering via headless Chromium
+Copy and paste into PowerShell — no build tools or Git needed:
 
-Install Playwright globally (one-time setup):
+```powershell
+# Prerequisites (skip if already installed, close and reopen terminal after winget install)
+winget install OpenJS.NodeJS.LTS
 
-```bash
+# Install Playwright and its Chromium browser (one-time, ~150 MB)
 npm install -g playwright
 npx playwright install chromium
-```
 
-> The first command installs the Playwright npm package (~3 MB).
-> The second downloads the Chromium browser binary (~150 MB). Both are required.
-
-### Install the extension
-
-Clone this repo, build, and install — all in one go:
-
-```bash
-git clone https://github.com/shlomiFi/flowdrom-vscode.git
-cd flowdrom-vscode
-npm install
-npm run package
+# Download and install the extension
+curl -L -o flowdrom-1.0.0.vsix https://github.com/shlomiFi/flowdrom-vscode/raw/main/flowdrom-1.0.0.vsix
 code --install-extension flowdrom-1.0.0.vsix --force
 ```
 
@@ -113,11 +102,18 @@ Then reload VS Code: `Ctrl+Shift+P` → **Developer: Reload Window**
 
 ### Updating
 
-Pull the latest changes and rebuild:
+```powershell
+curl -L -o flowdrom-1.0.0.vsix https://github.com/shlomiFi/flowdrom-vscode/raw/main/flowdrom-1.0.0.vsix
+code --install-extension flowdrom-1.0.0.vsix --force
+```
 
-```bash
+### Build from source (optional)
+
+Only needed if you want to modify the extension:
+
+```powershell
+git clone https://github.com/shlomiFi/flowdrom-vscode.git
 cd flowdrom-vscode
-git pull
 npm install
 npm run package
 code --install-extension flowdrom-1.0.0.vsix --force
@@ -127,9 +123,26 @@ code --install-extension flowdrom-1.0.0.vsix --force
 
 | Problem | Solution |
 | ------- | -------- |
+| `winget` not recognized | Update Windows or install [App Installer](https://apps.microsoft.com/detail/9NBLGGH4NNS1) from the Microsoft Store |
+| `npm` not recognized after install | Close and reopen your terminal |
 | "Playwright is required but not found" | Run `npm install -g playwright` then `npx playwright install chromium` |
 | Extension installs but nothing happens on save | Check the file is `.md` or `.mmd`. Check Output panel (`Ctrl+Shift+U` → select "Flowdrom") for errors |
 | SVG looks different from the web app | Reload VS Code (`Ctrl+Shift+P` → "Developer: Reload Window") |
+
+### Updating the flowdrom rendering engine
+
+The extension bundles the [flowdrom web renderer](https://inventiview.github.io/flowdrom/) (`web/main.js` and `web/json5.min.js`). When the web app is updated, you can pull the latest renderer into the extension:
+
+```powershell
+git clone https://github.com/shlomiFi/flowdrom-vscode.git   # skip if already cloned
+cd flowdrom-vscode
+npm install
+npm run update-flowdrom
+npm run package
+code --install-extension flowdrom-1.0.0.vsix --force
+```
+
+This downloads the latest `main.js` and `json5.min.js` from the [flowdrom GitHub repo](https://github.com/inventiview/flowdrom), backs up the previous versions, and rebuilds the extension.
 
 ## Security
 
